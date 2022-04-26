@@ -1,6 +1,6 @@
 Name:           maven-shared-utils
 Version:        0.4
-Release:        3%{?dist}
+Release:        4%{?dist}
 Summary:        Maven shared utility classes
 License:        ASL 2.0
 URL:            http://maven.apache.org/shared/maven-shared-utils
@@ -8,6 +8,7 @@ Source0:        http://repo1.maven.org/maven2/org/apache/maven/shared/%{name}/%{
 # Patching tests so that they are compatible with JUnit 4.11
 # (upstream bug http://jira.codehaus.org/browse/MSHARED-285)
 Patch0:         %{name}-tests.patch
+Patch1:         0001-Unconditionally-single-quote-executable-and-argument.patch
 
 BuildArch:      noarch
 
@@ -34,6 +35,7 @@ API documentation for %{name}.
 %setup -q
 %pom_remove_plugin org.codehaus.mojo:findbugs-maven-plugin
 %patch0 -p1
+%patch1 -p1
 
 %build
 %mvn_build
@@ -48,6 +50,10 @@ API documentation for %{name}.
 %doc LICENSE NOTICE
 
 %changelog
+* Fri Apr 08 2022 Marian Koncek <mkoncek@redhat.com> - 0.4-4
+- Fix commandline injection vulnerability
+- Resolves: rhbz#2068651
+
 * Fri Dec 27 2013 Daniel Mach <dmach@redhat.com> - 0.4-3
 - Mass rebuild 2013-12-27
 
