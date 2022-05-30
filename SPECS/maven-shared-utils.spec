@@ -1,6 +1,6 @@
 Name:           maven-shared-utils
 Version:        3.2.1
-Release:        0.4%{?dist}
+Release:        0.5%{?dist}
 Summary:        Maven shared utility classes
 License:        ASL 2.0
 URL:            http://maven.apache.org/shared/maven-shared-utils
@@ -11,6 +11,7 @@ Source0:        http://repo1.maven.org/maven2/org/apache/maven/shared/%{name}/%{
 Patch1:         0001-Restore-compatibility-with-current-maven.patch
 
 Patch2:         0002-Port-to-hamcrest-2.1.patch
+Patch3:         0003-Unconditionally-single-quote-executable-and-argument.patch
 
 BuildRequires:  maven-local-openjdk8
 BuildRequires:  mvn(com.google.code.findbugs:jsr305)
@@ -39,6 +40,7 @@ a lot of unused code.
 
 %patch1 -p1
 %patch2 -p1
+%patch3 -p1
 
 %pom_remove_plugin org.codehaus.mojo:findbugs-maven-plugin
 
@@ -52,6 +54,10 @@ a lot of unused code.
 %license LICENSE NOTICE
 
 %changelog
+* Tue Apr 05 2022 Marián Konček <mkoncek@redhat.com> - 3.2.1-0.5
+- Fix commandline injection vulnerability
+- Resolves: CVE-2022-29599
+
 * Sat Jan 25 2020 Mikolaj Izdebski <mizdebsk@redhat.com> - 3.2.1-0.4
 - Build with OpenJDK 8
 
