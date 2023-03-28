@@ -2,7 +2,7 @@
 
 Name:           maven-shared-utils
 Version:        3.3.4
-Release:        2%{?dist}
+Release:        3%{?dist}
 Summary:        Maven shared utility classes
 License:        ASL 2.0
 URL:            https://maven.apache.org/shared/maven-shared-utils
@@ -61,6 +61,9 @@ rm src/test/java/org/apache/maven/shared/utils/CaseTest.java
 %license LICENSE NOTICE
 
 %changelog
+* Mon Jan 30 2023 Mikolaj Izdebski <mizdebsk@redhat.com> - 3.3.4-3
+- Rebuild to regenerate auto-requires
+
 * Mon Aug 09 2021 Mohan Boddu <mboddu@redhat.com> - 3.3.4-2
 - Rebuilt for IMA sigs, glibc 2.34, aarch64 flags
   Related: rhbz#1991688
